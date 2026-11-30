@@ -36,7 +36,8 @@ function generarYGuardarToken($conexion, $id_usuario) {
 }
 
 function enviarCorreoRecuperacion($correo, $token) {
-    $url = "http://orientatec.com/Subpaginas/creacionContraseña.php?token=" . urlencode($token);
+    global $config;
+    $url = rtrim($config['base_url'], '/') . "/Subpaginas/creacionContraseña.php?token=" . urlencode($token);
     $asunto = "Recuperación de contraseña - OrientaTEC";
 
     $mensaje = "<html>
@@ -60,6 +61,11 @@ function enviarCorreoRecuperacion($correo, $token) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (empty($config['correo_habilitado'])) {
+        echo "La recuperación de contraseña por correo no está disponible en esta versión.";
+        exit;
+    }
+
     $usuario = trim($_POST['correoElect']);
 
     try {

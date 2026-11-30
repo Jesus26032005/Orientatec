@@ -1,0 +1,10 @@
+# Bloquea acceso directo a archivos sensibles
+<FilesMatch "^(config(\.example)?\.php|\.gitignore|README\.md)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(sql|log|db|gz)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes
