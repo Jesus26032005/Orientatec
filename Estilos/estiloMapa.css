@@ -1,0 +1,623 @@
+:root {
+    --primary-100:#007ACC;
+    --primary-200:#5ca9ff;
+    --primary-300:#ccffff;
+    --accent-100:#02c7c7;
+    --accent-200:#00999b;
+    --text-100:#FFFFFF;
+    --text-200:#e0e0e0;
+    --bg-100:#1A1A1A;
+    --bg-200:#292929;
+    --bg-300:#404040;
+    --infr: #c29e0d;
+    --acdm: #2980b9;
+    --lab: #09b570;
+    --depAlm: #b50909;
+    --borderCheck: #676767;
+    --borderMarcador: #e1e1e1;
+}
+
+main {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+h2 {
+    color: var(--primary-200);
+}
+
+h4 {
+    color: var(--primary-200);
+    font-size: 1.9vw;
+    text-align: center;
+}
+
+#mapaInteractivo, #barraHerram {
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+}
+
+#mapaInteractivo {
+    width: 62.5%;
+}
+
+#barraHerram {
+    width: 37.5%;
+    justify-content: center;
+    align-items: center;
+}
+
+#mapaDiv {
+    box-sizing: border-box;
+    width: 100%;
+    height: 40vw;
+    border: 0.25vw solid var(--primary-100);
+    border-radius: 1vw;
+    z-index: 0;
+}
+
+.marcadorPersonalizado, .circuloMarcador {
+    width: 1.2vw !important;
+    height: 1.25vw !important;
+    box-sizing: border-box;
+    border: 0.2vw solid;
+    border-radius: 50%;
+}
+
+.circuloMarcador {
+    border-color: var(--borderMarcador);
+}
+
+.marcadorPersonalizado {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+#infoMarcador {
+    position: absolute;
+    top: 1vw;
+    right: 6vw;
+    width: 25vw;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7vw;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.4s ease;
+}
+
+#infoMarcador.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+#infoMarcador.oculto {
+  opacity: 0;
+  transform: translateX(100%);
+  pointer-events: none;
+}
+
+.popupCard {
+    box-sizing: border-box;
+    padding: 1vw;
+    width: 30vw;
+    background-color: var(--bg-200);
+    border: 0.2vw var(--primary-100) solid;
+    border-radius: 1.5vw;
+    gap: 0.7vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+.popupCard p {
+    margin: 0;
+    font-size: 1vw;
+    text-align: justify;
+}
+
+.popupCard span {
+    color: var(--primary-100);
+    font-weight: bold;
+}
+
+#valores {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5vw;
+    width: 100%;
+    justify-content: center;
+}
+
+#valores label {
+    font-size: 1vw;
+    color: var(--primary-100);
+    font-weight: bolder;
+}
+
+#valores input[type="number"] {
+    box-sizing: border-box;
+    background-color: var(--bg-200);
+    border: 0.15vw var(--primary-100) solid;
+    border-radius: 1.5vw;
+    width: 30%;
+    color: var(--text-100);
+    padding: 0.25vw 0.5vw;
+}
+
+#valores input[type="number"]:focus {
+    border-color: var(--primary-100);
+}
+
+#botones{ 
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.popupBoton {
+    box-sizing: border-box;
+    width: 45%;
+    padding: 0.4vw 1vw;
+    background-color: var(--primary-100);
+    color: var(--text-100);
+    border: 0.2vw var(--primary-100) solid;
+    border-radius: 1vw;
+    cursor: pointer;
+    font-size: 1vw;
+}
+
+.alertaNoInicio {
+    color: var(--primary-200);
+}
+
+article.barraHerramientas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1vw;
+}
+
+#inptBusq {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8vw 1.25vw;
+    border-radius: 1.5vw;
+    font-size: 1.3vw;
+    font-weight: bolder;
+    transition: all 0.25s;
+    background-color: var(--bg-200);
+    outline: none;
+    color: var(--accent-200);
+    border: 0.15vw solid var(--accent-200);
+    position: relative;
+}
+
+article.filtros {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1vw;
+}
+
+#inputsCategorias {
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+}
+
+.categoriaInput {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.2vw;
+    padding: 0vw 2vw;
+    width: 100%;
+}
+
+input[type="checkbox"] {
+    appearance: none;
+    height: 2vw;
+    background-color: var(--bg-200);
+    border: 0.2vw solid var(--borderCheck);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#check1:checked {
+    border-color: var(--infr);
+    color: var(--infr);
+}
+
+#check2:checked {
+    border-color: var(--acdm);
+    color: var(--acdm);
+}
+
+#check3:checked {
+    border-color: var(--lab);
+    color: var(--lab);
+}
+
+#check4:checked {
+    border-color: var(--depAlm);
+    color: var(--depAlm);
+}
+input[type="checkbox"]::before {
+    content: "+";
+    font-size: 2vw;
+    opacity: 0;
+    transition:all 0.3s ease;
+}
+
+input[type="checkbox"]:checked::before {
+    opacity: 1;
+}
+
+.sugerencias-lista {
+    list-style: none;
+    padding: 0;
+    border-radius: 1.5vw;
+    overflow-y: auto;
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-200);
+    border-top: none;
+    top: 3.4vw;
+    width: 100%;
+}
+
+.sugerencias-lista li {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    padding: 0.5vw 1.5vw;
+    border-radius: 1.5vw;
+    transition: background-color 0.2s;
+}
+
+.sugerencias-lista li:hover {
+    background-color: var(--bg-300);
+}
+
+.leaflet-right, .leaflet-left {
+    display: none;
+}
+
+#guiaUso {
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+}
+
+#guiaUso > article {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items:flex-start;
+    row-gap: 1.3vw;
+}
+
+h3 {
+    width: 100%;
+}
+
+.instrucciones {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vw;
+}
+
+.instrucciones ul{
+    box-sizing: border-box;
+    padding-left: 2vw;
+}
+
+.instrucciones ul li {
+    text-align: justify;
+}
+
+#miniTexto {
+    text-align: justify;
+}
+
+#instrucFavoritos {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25vw;
+}
+#instrucFavoritos h2 {
+    width: 100%;
+}
+
+#instrucciones {
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+    text-align: justify;
+    height: 100%;
+}
+
+#favoritos {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    gap: 0.5vw;
+}
+
+#favoritos ul {
+    padding-left: 0vw;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6vw;
+}
+
+#favoritos ul li {
+    text-align: center;
+}
+
+#favoritos ul li a{
+    display: block;
+    box-sizing: border-box;
+    text-decoration: none;
+    background-color: transparent;
+    border: 0.2vw solid var(--accent-200);
+    border-radius: 2vw;
+    padding: 0.5vw 2vw;
+    color: var(--accent-200);
+    transition: all 0.2s ease-in;
+}
+
+
+#favoritos ul li a:hover {
+    color: var(--text-200);
+    background-color: var(--accent-200);
+}
+
+@media screen and (max-width: 768px) {
+    main {
+        flex-direction: column;
+    }
+
+    h4 {
+        font-size: 4.6vw;
+    }
+
+    #mapaInteractivo, #barraHerram {
+        width: 100%;
+        gap: 4vw;
+    }
+
+    #mapaDiv {
+        box-sizing: border-box;
+        width: 100%;
+        height: 100vw;
+        border: 1vw solid var(--primary-100);
+        border-radius: 1vw;
+        z-index: 0;
+        padding-bottom: 1vw;
+    }
+
+    .marcadorPersonalizado, .circuloMarcador {
+        width: 3.5vw !important;
+        height: 3.5vw !important;
+        border: 0.3vw solid;
+        border-radius: 50%;
+    }
+
+    .circuloMarcador {
+        border-color: var(--borderMarcador);
+    }
+
+    #infoMarcador {
+        position: absolute;
+        right: 1.75vw;
+        width: 80vw;
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        gap: 1vw;
+    }
+
+    .popupCard {
+        padding: 4vw;
+        width: 80vw;
+        border: 0.4vw var(--primary-100) solid;
+        border-radius: 1.5vw;
+        gap: 1vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 3;
+    }
+
+    .popupCard p {
+        font-size: 3.25vw;
+    }
+
+    #valores {
+        gap: 1vw;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #valores label {
+        font-size: 3.25vw;
+    }
+
+    #valores input[type="number"] {
+        border: 0.4vw var(--primary-100) solid;
+        border-radius: 1.5vw;
+        color: var(--text-100);
+        padding: 1vw;
+        font-size: 3.25vw;
+    }
+
+    .popupBoton {
+        width: 45%;
+        padding: 0.4vw 1vw;
+        border: 0vw var(--primary-100) solid;
+        border-radius: 1.5vw;
+        cursor: pointer;
+        font-size: 3.2vw;
+    }
+
+    article.barraHerramientas {
+        gap: 3vw;
+    }
+
+    input[type="text"] {
+        padding: 3vw;
+        border-radius: 1vw;
+        font-size: 3.5vw;
+        width: 100%;
+    }
+
+    article.filtros {
+        gap: 3vw;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #inputsCategorias {
+        gap: 1vw;
+    }
+
+    .categoriaInput {
+        gap: 2vw;
+    }
+    input[type="checkbox"] {
+        appearance: none;
+        width: 6.5vw;
+        height: 6.5vw;
+        margin: 3vw 0vw 2vw;
+    }
+
+    input[type="checkbox"]::before {
+    font-size: 7vw;
+    }
+
+    .sugerencias-lista {
+        list-style: none;
+        padding: 0;
+        border-radius: 1.5vw;
+        overflow-y: auto;
+        position: absolute;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg-200);
+        border-top: none;
+        top: 11vw;
+        width: 100%;
+    }
+
+    .sugerencias-lista li {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+        cursor: pointer;
+        padding: 0.5vw 1.5vw;
+        border-radius: 1.5vw;
+        transition: background-color 0.2s;
+    }
+
+    .sugerencias-lista li:hover {
+        background-color: var(--bg-300);
+    }
+
+    #guiaUso {
+    display: flex;
+    flex-direction: column;
+    gap: 3vw;
+    }
+
+    #guiaUso > article {
+        display: flex;
+        flex-direction: column;
+        row-gap: 0vw;
+        gap: 2vw;
+    }
+
+    #instrucFavoritos {
+        flex-direction: column;
+        gap: 3vw;
+    }
+
+    #instrucciones {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 2vw;
+        text-align: justify;
+    }
+
+    #favoritos {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        gap: 3vw;
+    }
+
+    #favoritos ul {
+        gap: 2.5vw;
+    }
+
+    #favoritos ul li a {
+        padding: 3vw 3vw;
+    }
+
+
+
+    .instrucciones {
+        width: 100%;
+        gap: 2.2vw;
+    }
+
+    .instrucciones ul{
+        padding-left: 5vw;
+    }
+
+    #botones{ 
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin-top: 0.75vw;
+    }
+}

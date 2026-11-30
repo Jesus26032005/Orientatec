@@ -1,0 +1,202 @@
+:root {
+    --primary-100:#007ACC;
+    --primary-200:#5ca9ff;
+    --primary-300:#ccffff;
+    --accent-100:#00FFFF;
+    --accent-200:#00999b;
+    --text-100:#FFFFFF;
+    --text-200:#e0e0e0;
+    --bg-100:#1A1A1A;
+    --bg-200:#292929;
+    --bg-300:#404040;    
+}
+
+#tituloPrincipal {
+    background-color: var(--bg-200);
+}
+
+#sectNosotr{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: var(--bg-200);
+}
+
+#imgParteIntr {
+    display: flex;
+    width: 30%;
+    justify-content: center;
+    align-content: center;
+}
+
+#imgParteIntr img {
+    width: 100%;
+    height: 25vw;
+}
+
+#contPartIntr, #contPartIntr > #textPartIntr {
+    display: flex;
+    flex-direction: column;
+}
+
+#contPartIntr {
+    width: 65%;
+    justify-content: center;
+    gap: 0.75vw;
+}
+
+#contPartIntr > #textPartIntr {
+    gap: 0.5vw;
+}
+
+#contPartIntr > #textPartIntr p{
+    text-align: justify;
+}
+
+#contGuia {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 2vw 0vw 0.5vw;
+}
+
+.contEnfq {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vw;
+    box-sizing: border-box;
+    width: 45%;
+}
+
+.contEnfq > p {
+    text-align: center;
+}
+
+hr {
+    background-color: var(--accent-200);
+    width: 0.2vw;
+    border: 0vw;
+}
+
+#sectEquip {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-200);
+    gap: 0.75vw;
+}
+
+#contEquipo {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vw;
+}
+
+#textNuesCont {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vw;
+}
+
+#textNuesCont p {
+    text-align: justify;
+}
+
+#particpCont {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+#particpCont > .indvPart {
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+    width: 27.5%;
+}
+
+.indvPart > ul {
+    text-align: center;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vw;
+}
+
+.indvPart>img {
+    width: 100%;
+    height: 22.5vw;
+    border-radius: 1vw;
+}
+
+@media screen and (max-width: 768px) {
+    #sectNosotr {
+        flex-direction: column-reverse;
+         gap: 5vw;
+    }
+
+    #contPartIntr {
+        gap: 2.5vw;
+    }
+
+    #contPartIntr > #textPartIntr {
+        gap: 2.5vw;
+    }
+
+    #imgParteIntr, #contPartIntr {
+        width: 100%;
+    }
+
+    #imgParteIntr {
+        padding-bottom: 2vw;
+    }
+
+    #imgParteIntr img {
+        width: 70%;
+        height: 57.5vw;
+    }
+
+    #sectGuia, #sectEquip {
+        display: flex;
+        flex-direction: column;
+        gap: 3vw;
+    }
+
+    #contGuia {
+        flex-direction: column;
+        padding: 0vw 0vw 1vw;
+    }
+
+    .contEnfq, #textNuesCont {
+        width: 100%;
+        gap: 3vw;
+    }
+
+    hr {
+        height: 1vw;
+        width: 100%;
+        margin: 5vw 0vw;
+    }
+
+    #particpCont {
+        flex-direction: column;
+        padding-top: 3vw;
+        gap: 5vw;
+    }
+
+    #particpCont > .indvPart {
+        width: 100%;
+        gap: 2.5vw;
+        align-items: center;
+    }
+
+    .indvPart > img {
+        width: 75%;
+        height: 65vw;
+    }
+
+    .indvPart > ul {
+        gap: 1vw;
+    }
+}

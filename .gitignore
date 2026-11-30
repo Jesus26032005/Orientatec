@@ -1,0 +1,25 @@
+# Credenciales y configuracion local
+config.php
+.env
+.env.*
+*.local
+
+# Logs del servidor (contienen IPs de visitantes)
+logs/
+*.log
+*.log.*
+*.gz
+*.db
+sftp.log*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependencias y builds
+node_modules/
+vendor/

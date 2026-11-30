@@ -1,0 +1,352 @@
+:root {
+    --primary-100:#007ACC;
+    --primary-200:#5ca9ff;
+    --primary-300:#ccffff;
+    --accent-100:#00FFFF;
+    --accent-200:#00999b;
+    --text-100:#FFFFFF;
+    --text-200:#e0e0e0;
+    --bg-100:#1A1A1A;
+    --bg-200:#292929;
+    --bg-300:#404040;    
+}
+
+@font-face {
+    font-family: "Armata";
+    src: url("./Letra/Armata-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;}
+
+* {
+    margin: 0;
+}
+
+body {
+    box-sizing: border-box;
+    width: 100vw;
+    background-color: var(--bg-100);
+    overflow-x: hidden;
+    opacity: 0;
+    animation: aparicion 0.6s ease-in forwards;
+}
+
+@keyframes aparicion {
+  to {
+    opacity: 1;
+  }
+}
+  
+body::-webkit-scrollbar {
+    display: none;
+}
+  
+h1,h2,h3,h4,p,li,summary,label,a,span,button,input[type="text"], input[type="number"], 
+input[type="email"], 
+input[type="password"],
+input[type="submit"] {
+    font-family: "Armata";
+}
+
+h1 {
+    font-size: 2.75vw;
+    color: var(--primary-100);
+    text-align: center;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.4vw;
+}
+
+.h2tileletr {
+    color: var(--primary-200);
+}
+
+.h2tilebackg {
+    color: var(--text-100);
+}
+
+h3 {
+    color: var(--accent-200);
+    font-size: 2vw;
+    text-align: center;
+}
+
+p,li,summary,label { 
+    color: white;
+    font-size: 1.5vw;
+}
+
+header {
+    box-sizing: border-box;
+    background-color: var(--bg-100);
+    position: sticky;
+    z-index: 1;
+    top: 0;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    border-left: var(--text-200) solid 0.1vw;
+    border-top: var(--text-200) solid 0.1vw;
+    border-bottom: var(--text-200) solid 0.1vw;
+}
+
+section {
+    box-sizing: border-box;
+}
+
+
+section.cuadradoLat:first-of-type {
+    padding: 0.35vw 7.5vw 2.5vw;
+}
+
+section.cuadradoSinPad {
+    padding: 0.5vw 0vw 2vw 6vw;
+}
+
+section.cuadradoHermano {
+    padding: 0.5vw 2vw 2vw 2vw;
+}
+
+section.cuadradoLat {
+    padding: 2vw 7.5vw;
+}
+
+section.cuadradoNorm{
+    padding: 0vw 7.5vw;
+}
+
+section.cuadradoLatSinAlt {
+    padding: 0.5vw 7.5vw 2.5vw;
+}
+
+.nav_links {
+    box-sizing: border-box;
+    height: 3.75vw;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: transparent;
+    transform: var(--state-menu);
+    transition: 0.3s transform;
+    list-style: none;
+}
+
+.nav_item{
+    display: flex;
+    height: 100%;
+    align-items: center;
+    list-style: none;
+    border-right: var(--text-200) solid 0.1vw;
+}
+
+.nav_link{
+    box-sizing: border-box;
+    display: block;
+    padding: 0 1.2vw;
+    color: var(--text-100);
+    text-decoration: none;
+    font-size: 1.35vw;
+    font-weight: 500;
+    transition: all 0.5s;
+}
+
+.nav_link:visited {
+    color: var(--text-100);
+}
+
+.nav_link:hover {
+    color: var(--primary-200);
+}
+
+.nav_item > #link_act {
+    color: var(--primary-100);
+    font-weight: 900;
+}
+
+.nav_logo {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 0.5vw;
+    flex-grow: 1;
+}
+
+.nav_logo > img {
+    width: 3.5vw;
+}
+
+.btn {
+    display: none;
+}
+
+#tituloPrincipal {
+    padding: 1.3vw 0vw 0vw;
+    width: 100%;
+}
+
+.alerta{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    gap: 1.75vw;
+    padding: 1vw 2vw;
+    background-color: var(--bg-200);
+    border: 0.2vw var(--primary-100) solid;
+    border-radius: 2.5vw;
+    color: var(--text-100);
+    font-size: 1.5vw;
+    font-family: "Armata";
+    text-align: center;
+}
+
+@media screen and (max-width: 768px) {
+    h1 {
+        font-size: 6.7vw;
+    }
+    
+    h2 {
+    font-size: 6.3vw;
+    }
+
+    h3 {
+    font-size: 5.2vw;
+    }
+
+    h4 {
+    color: var(--accent-200);
+    font-size: 4.9vw;
+    }
+
+    p,li,summary, label{ 
+    color: white;
+    font-size: 4.6vw;
+    }
+    section:not(:first-of-type).cuadradoLat{
+        padding: 6.5vw 6.5vw;
+    }
+
+    section:first-of-type.cuadradoLat{
+        padding: 2.5vw 6.5vw 6.5vw;
+    }
+
+    section:not(:first-of-type).cuadradoNorm{
+        padding: 2.5vw 6.5vw;
+    }
+
+    section:first-of-type.cuadradoNorm{
+        padding: 2.5vw 6.5vw;
+    }
+
+    section.cuadradoSinPad {
+        padding: 2vw 6.5vw;
+    }
+
+    section.cuadradoHermano {
+        padding: 2.5vw 6vw;
+    }
+
+    section.cuadradoLatSinAlt {
+        padding: 0.5vw 6.5vw 2.5vw 6.5vw;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        --state-close: scale(0);
+        --state-hamburguer:scale(1);
+        --state-menu: translate(-101%);
+        border-top: var(--text-200) solid 0.5vw;
+        border-left: var(--text-200) solid 0.5vw;
+        border-right: var(--text-200) solid 0.5vw;
+        border-bottom: var(--text-200) solid 0.5vw;
+        position: relative;
+    }
+
+    nav:target{
+        --state-menu: translate(0);
+        --state-close: scale(1);
+        --state-hamburguer:scale(0);
+    }
+
+    .nav_logo {
+        display: none;
+    }
+
+    .btn {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .nav_links {
+        box-sizing: border-box;
+        position: absolute;
+        top: 100%;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        background-color: var(--bg-100);
+        width: 100%;
+        height: max-content;
+        border-top: var(--text-200) solid 0.5vw;
+    }
+
+    .nav_item{
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        border-right: var(--text-200) solid 0.5vw;
+        border-left: var(--text-200) solid 0.5vw;
+        border-bottom: var(--text-200) solid 0.5vw;
+    }
+
+    .nav_link{
+        font-size: 4.7vw;
+        padding: 4.5vw 0vw;
+    }
+
+    .nav_hamburguer,.nav_close {
+        grid-row: 1;
+        grid-column: 1;
+        cursor: pointer;
+        transition: .4s transform;
+        box-sizing: border-box;
+        padding: 1vw 0;
+    }
+
+    .nav_hamburguer{
+    transform: var(--state-hamburguer);
+    }
+
+    .nav_close{
+    transform: var(--state-close);
+    }
+
+    .nav_icon {
+        height: 15vw;
+    }
+
+    #tituloPrincipal {
+        padding: 5.5vw 0vw 0vw;
+    }
+
+    .alerta{
+        gap: 1.75vw;
+        padding: 1.2vw 2.5vw;
+        border: 0.2vw var(--primary-100) solid;
+        font-size: 4.2vw;
+    }
+}

@@ -1,0 +1,420 @@
+:root {
+    --primary-100:#007ACC;
+    --primary-200:#5ca9ff;
+    --primary-300:#ccffff;
+    --accent-100:#02c7c7;
+    --accent-200:#00999b;
+    --text-100:#FFFFFF;
+    --text-200:#e0e0e0;
+    --bg-100:#1A1A1A;
+    --bg-200:#292929;
+    --bg-300:#404040;    
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 2.5vw 0vw;
+}
+
+#contIniSesion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1vw;
+    box-sizing: border-box;
+    width: 60%;
+    padding: 2vw 3vw;
+    border-radius: 1vw;
+}
+
+.contIniRegis {
+    border: 0.3vw solid var(--primary-100);
+}
+
+.contIniRegis h2 {
+    color: var(--primary-100);
+}
+
+.contContrain {
+    border: 0.3vw solid var(--accent-200);
+}
+
+.contContrain h2 {
+    color: var(--accent-200);
+}
+
+#contIniSesion h2 {
+    font-weight: bolder;
+}
+
+#contIniSesion img {
+    width: 25%;
+}
+
+#textPresnt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vw;
+    box-sizing: border-box;
+    padding-top: 0.75vw;
+}
+
+#textPresnt p{
+    text-align: center;
+}
+
+#formulario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    padding-top: 0.75vw;
+
+}
+
+#form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+label {
+    text-align: center;
+}
+
+input[type="text"], 
+input[type="email"],
+input[type="date"],
+input[type="password"] {
+    box-sizing: border-box;
+    padding: 0.8vw 1.25vw;
+    border-radius: 0.3vw;
+    font-size: 1.3vw;
+    font-weight: 575;
+    transition: all 0.25s;
+    background-color: var(--bg-200);
+    outline: none;
+}
+
+.prdt {
+    width: 70%;
+    margin: 0.9vw 0vw;
+}
+
+.inicRegis {
+    border: 0.1vw solid var(--primary-100);
+    color: var(--primary-200);
+}
+
+.contrnipn {
+    border: 0.1vw solid var(--accent-200);
+    color: var(--accent-200);
+}
+
+.inicRegis:focus{
+    border-color: var(--primary-100);
+    box-shadow: 0 0 0.9vw var(--primary-100);
+}
+
+.contrnipn:focus {
+    border-color: var(--accent-200);
+    box-shadow: 0 0 0.9vw var(--accent-200);
+}
+
+.contConstr {
+    width: 70%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    position: relative;
+    margin: 0.9vw 0vw;
+}
+
+.contConstr > input[type="password"] ,.contConstr > input[type="text"]{
+    width: 100%;
+}
+
+.contConstr > input[type="password"].oculto ,.contConstr > input[type="text"].oculto {
+    color: transparent;
+}
+
+.contConstr > .icono-ojo {
+    position: absolute;
+    font-size: 2vw;
+    height: 99%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    right: 0.5vw;
+    cursor: pointer;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    user-select: none;
+}
+
+.contConstr > .icono-ojo.oculto {
+  opacity: 0;
+}
+
+#labTermCond {
+    margin-top: 0.5vw;
+}
+
+#terminosCondcLink {
+    color: var(--primary-100);
+    text-decoration: none;
+    margin: 0.75vw 0vw 0vw;
+    border-bottom: 0.2vw solid transparent;
+    font-size: 1.35vw;
+    transition: all 1s;
+}
+
+#terminosCondcLink:hover {
+    border-bottom: 0.2vw solid var(--primary-100);  
+}
+
+input[type="checkbox"] {
+    appearance: none;
+    width: 2.25vw;
+    height: 2.25vw;
+    margin: 1vw 0vw 0.25vw;
+    background-color: var(--bg-200);
+    border: 0.2vw solid var(--primary-100);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+input[type="checkbox"]::before {
+    content: "X";
+    color: var(--primary-100);
+    font-size: 2vw;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+input[type="checkbox"]:checked::before {
+    opacity: 1;
+}
+
+input[type="submit"] {
+    box-sizing: border-box;
+    width: 70%;
+    color: white;
+    padding: 0.6vw 0vw;
+    margin: 1.25vw 0vw 0.5vw;
+    border-radius: 1vw;
+    font-size: 1.35vw;
+    cursor: pointer;
+}
+
+.btnEnvRegisIni {
+    border: 0.2vw solid var(--primary-100);
+    background-color: var(--primary-100);
+}
+
+.btnEnvContr {
+    border: 0.2vw solid var(--accent-200);
+    background-color: var(--accent-200);
+}
+
+.auxBotones {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    box-sizing: border-box;
+    width: 70%;
+    background-color: var(--accent-200);
+    color: white;
+    padding: 0.6vw 0vw;
+    margin: 1.5vw 0vw 0.5vw;
+    border: 0.2vw solid var(--accent-200);
+    border-radius: 1vw;
+    font-size: 1.35vw;
+    cursor: pointer;
+    transition: background-color 0.5s;
+}
+
+.auxBotones {
+    box-sizing: border-box;
+    width: 70%;
+    background-color: var(--accent-200);
+    color: white;
+    padding: 0.6vw 0vw;
+    margin: 0.5vw 0vw;
+    border: 0.2vw solid var(--accent-200);
+    border-radius: 1vw;
+    font-size: 1.35vw;
+    cursor: pointer;
+    transition: background-color 0.5s;
+}
+
+.nota {
+    box-sizing: border-box;
+    padding: 0vw 1vw 0.5vw;
+}
+
+.nota p {
+    text-align: center;
+    font-size: 1.3vw;
+    color: var(--accent-200);
+}
+
+#mensajeRegistro, #mensajeRecuperacion {
+    text-align: center;
+    box-sizing: border-box;
+    text-decoration: underline overline;
+    font-weight: bold;
+    font-size: 1.3vw;
+    padding: 1vw 0vw 0.8vw;
+    font-family: "Armata";
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+#mensajeRegistro {
+    color: var(--accent-200);
+}
+#mensajeRecuperacion {
+    color: var(--primary-100);
+}
+
+#mensajeRegistro.oculto, #mensajeRecuperacion.oculto {
+    opacity: 0;
+}
+
+body.oculto {
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+    position: fixed;      
+}
+
+@media screen and (max-width: 768px) {
+    main {
+        padding: 10vw 0vw;
+    }
+    
+    #contIniSesion {
+        width: 85%;
+        padding: 5vw;
+        gap: 5vw;
+        border-width: 0.5vw;
+    }
+
+    #contIniSesion img {
+        width: 50%;
+    }
+
+    #textPresnt {
+        gap: 2vw;
+        padding-top: 1vw;
+    }
+
+    input[type="text"], 
+    input[type="email"], 
+    input[type="password"],
+    input[type="date"] {
+        padding: 3vw;
+        border-radius: 1vw;
+        font-size: 4.4vw;
+    }
+
+    .prdt {
+        width: 92.5%;
+        margin: 3vw 0vw;
+    }
+
+    .inicRegis {
+        border: 0.25vw solid var(--primary-100);
+    }
+
+    .contrnipn {
+        border: 0.25vw solid var(--accent-200);
+    }
+
+    .inicRegis:focus{
+        box-shadow: 0 0 2.5vw var(--primary-100);
+    }
+
+    .contrnipn:focus {
+        box-shadow: 0 0 2.5vw var(--accent-200);
+    }
+
+    .contConstr {
+    width: 92.5%;
+    margin: 3vw 0vw;
+    }
+
+    .contConstr > .icono-ojo {
+        font-size: 5vw;
+        right: 1vw;
+    }
+
+    #labTermCond {
+        margin-top: 1vw;
+    }
+
+    #terminosCondcLink {
+        margin: 1.5vw 0vw 0vw;
+        border-bottom: 0.5vw solid transparent;
+        font-size: 4.1vw;
+    }
+
+    #terminosCondcLink:hover {
+        border-bottom: 0.5vw solid var(--primary-100);  
+    }
+
+    input[type="checkbox"] {
+        appearance: none;
+        width: 6.5vw;
+        height: 6.5vw;
+        margin: 3vw 0vw 2vw;
+        border: 0.45vw solid var(--primary-100);
+    }
+
+    input[type="checkbox"]::before {
+        font-size: 5vw;
+    }
+
+    input[type="submit"] {
+        width: 92.5%;
+        padding: 1.5vw 0vw;
+        margin: 2.5vw 0vw 1vw;
+        border-width: 0.2vw;
+        border-radius: 2vw;
+        font-size: 4.3vw;
+        cursor: pointer;
+    }
+
+    .auxBotones {
+        width: 90%;
+        padding: 2vw;
+        margin: 4vw 0vw 2vw;
+        border: 0.3vw solid var(--accent-200);
+        font-size: 4.3vw;
+    }
+
+    .nota {
+    box-sizing: border-box;
+    padding: 0vw 1vw 1vw;
+    }
+
+    .nota p {
+        text-align: center;
+        font-size: 4.35vw;
+        color: var(--accent-200);
+    }
+
+    #mensajeRegistro {
+    font-size: 4.4vw;
+    padding: 2vw 0vw 0vw;
+    }
+}

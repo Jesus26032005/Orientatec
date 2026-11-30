@@ -1,0 +1,375 @@
+:root {
+    --primary-100:#007ACC;
+    --primary-200:#5ca9ff;
+    --primary-300:#ccffff;
+    --accent-100:#00FFFF;
+    --accent-200:#00999b;
+    --text-100:#FFFFFF;
+    --text-200:#e0e0e0;
+    --bg-100:#1A1A1A;
+    --bg-200:#292929;
+    --bg-300:#404040;    
+}
+
+h4 {
+    color: var(--text-100);
+    font-size: 1.5vw;
+    font-weight: lighter;
+    text-align: left;
+    width: 100% ;
+}
+
+#contIntr {
+    background-color: var(--bg-100);
+    position: relative;
+}
+
+#contIntr p {
+    text-align: justify;
+}
+
+#textIntr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7vw;
+}
+
+#contPreguntas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75vw;
+    background-color: var(--bg-200);
+}
+
+#contPreguntas>article {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+#preguntas {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vw;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.25vw 0vw 1vw;
+}
+
+details {
+    box-sizing: border-box;
+    width: 100%;
+    color: white;
+    font-family: "Armata";
+    position: relative;
+    overflow: hidden;
+}
+
+details::details-content {
+	display: block;
+	block-size: 0;
+    border: 0.0vw solid var(--accent-200);
+    background-color: var(--bg-100);
+    border-radius: 1vw 1vw 100vw 100vw;
+    padding: 0vw 2vw;
+	overflow: hidden;
+	transition-property: block-size, content-visibility, border, padding, border-radius;
+	transition-duration: 0.2s;
+	transition-behavior: allow-discrete;
+}
+
+details[open]::details-content {
+    border: 0.2vw solid var(--accent-200);
+    border-radius: 0vw 0vw 20vw 20vw;
+    padding: 1vw 2vw;
+	block-size: calc-size(auto, size);
+}
+
+summary {
+    box-sizing: border-box;
+    border: 0.2vw solid var(--accent-200);
+    border-radius: 1vw 1vw 0vw 0vw;  
+    padding: 1vw 2vw;
+    width: 100%;
+    background-color: var(--bg-100);
+	display: flex;
+	cursor: pointer;
+    justify-content: space-between;
+    font-weight: bold;
+}
+  
+details summary::after {
+    content: '<';
+    transition: transform 0.3s;
+}
+  
+details[open] summary::after {
+    transform: rotate(180deg);
+}
+  
+details p {
+    text-align: center;
+}
+
+#contFormSoport {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 1.2vw;
+}
+
+#contFormSoport > p {
+    text-align: justify;
+}
+
+#contFormSoport > article {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 0.75vw;
+}
+
+#contFormSoport > article > div {
+    width: 48%;
+}
+
+#contFormSoport > article  > #partImg {
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    align-items: center;
+    gap: 2.5vw;
+}
+
+#contFormSoport > article  > #partImg img {
+    width: 80%;
+    height: 80%;
+}
+
+#contFormSoport > article > #partForm {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#contFormSoport > article > #partForm form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1vw;
+}
+
+label {
+    width: 100%;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8vw 1.25vw;
+    border-radius: 1vw;
+    font-size: 1.45vw;
+    transition: all 0.25s;
+    background-color: var(--bg-200);
+    outline: none;
+    border: 0.1vw solid var(--primary-100);
+    color: var(--primary-200);
+}
+
+textarea {
+    resize: none;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus{
+    border-color: var(--primary-100);
+    box-shadow: 0 0 1vw var(--primary-100);
+}
+
+#menuSolicitudes {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1vw;
+    width: 100%;
+}
+
+#menuSolicitudes > .solicitudIndv {
+    width: 45%;
+    display: flex;
+    gap: 0.75vw;
+}
+
+input[type="radio"] {
+    width: 2.25vw;
+    height: 2.1vw;
+    appearance: none;
+    border: 0.15vw solid var(--primary-100);
+    border-radius: 50%;
+    background-color: var(--bg-200);
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+input[type="radio"]:checked {
+    background-color: var(--primary-100);
+    box-shadow: inset 0 0 0 0.4vw var(--bg-200);
+}
+
+#btnSubmitForm {
+    width: 80%;
+    padding: 0.8vw 1.25vw;
+    border-radius: 1vw;
+    font-size: 1.3vw;
+    transition: all 0.25s;
+    background-color: var(--primary-100);
+    color: var(--text-100);
+    border: 0.2vw solid transparent;
+    cursor: pointer;
+}
+
+#btnSubmitForm:hover {
+    background-color: var(--bg-200);
+    color: var(--primary-100);
+    border: 0.2vw solid var(--primary-100);
+}
+
+@media screen and (max-width: 768px) {
+    h4 {
+        font-size: 4.6vw;
+    }
+    
+    #contIntr {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 5vw;   
+    }
+
+    #contIntr>h2, #contIntr p {
+        width: 100%;
+    }
+
+    #textIntr {
+        gap: 3vw;
+    }
+
+    #contPreguntas {
+        gap: 1.75vw;
+    }
+
+    #contPreguntas>article {
+        padding: 2vw 0vw;
+    }
+
+    #preguntas {
+        padding: 5vw 0vw 0vw;
+        gap: 6vw;
+    }
+    
+    summary {
+        padding: 2vw 4vw;   
+        gap: 0.75vw;
+        text-align: center;
+    }
+
+    details::details-content {
+        padding: 0vw 4vw;
+    }
+
+    details[open]::details-content {
+        padding: 4vw 4vw;
+    }
+
+    details p {
+        box-sizing: border-box;
+        padding: 0vw 3vw;
+    }
+
+
+    #contFormSoport > article {
+        flex-direction: column;
+        margin-top: 1.5vw;
+        gap: 1.5vw;
+    }
+
+    #contFormSoport > article > div {
+        width: 100%;
+    }
+
+    #contFormSoport > article > #partForm  {
+        margin-top: 1.5vw;
+    }
+
+    #contFormSoport > article > #partForm form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5vw;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+        padding: 1.25vw 2vw 1.3vw;
+        border-radius: 2vw;
+        font-size: 4.5vw;
+        transition: all 0.25s;
+        background-color: var(--bg-200);
+        outline: none;
+        border: 0.3vw solid var(--primary-100);
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus{
+        box-shadow: 0 0 1.8vw var(--primary-100);
+    }
+
+    #menuSolicitudes {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1vw;
+        width: 100%;
+    }
+
+    #menuSolicitudes > .solicitudIndv {
+        width: 47%;
+        display: flex;
+        gap: 2vw;
+    }
+
+    #menuSolicitudes > .solicitudIndv:first-child,  #menuSolicitudes > .solicitudIndv:nth-child(2) {
+        margin-bottom: 2.5vw;
+    }
+
+    input[type="radio"] {
+        width: 6.5vw;
+        height: 6vw;
+        border: 0.3vw solid var(--primary-100);
+    }
+
+    input[type="radio"]:checked {
+        background-color: var(--primary-100);
+        box-shadow: inset 0 0 0 1vw var(--bg-200);
+    }
+
+    #btnSubmitForm {
+        margin-top: 1vw;
+        width: 80%;
+        padding: 1.4vw 1.25vwvw;
+        border-radius: 2vw;
+        font-size: 4.6vw;
+        font-weight: 575;
+    }
+}

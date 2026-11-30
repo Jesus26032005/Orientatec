@@ -1,0 +1,347 @@
+:root {
+    --primary-100:#007ACC;
+    --primary-200:#5ca9ff;
+    --primary-300:#ccffff;
+    --accent-100:#00FFFF;
+    --accent-200:#00999b;
+    --text-100:#FFFFFF;
+    --text-200:#e0e0e0;
+    --bg-100:#1A1A1A;
+    --bg-200:#292929;
+    --bg-300:#404040;    
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: repeat(10, auto);
+    grid-template-areas: 
+        "cabeza cabeza cabeza"
+        "cabeza cabeza cabeza"
+        "bienvenida bienvenida busqueda"
+        "bienvenida bienvenida busqueda"
+        "bienvenida bienvenida busqueda"
+        "bienvenida bienvenida notificaciones"
+        "secciones secciones notificaciones"
+        "secciones secciones notificaciones"
+        "secciones secciones creditos"
+        "secciones secciones creditos";
+    gap: 1.25vw;
+    padding: 0vw 5vw 3vw;
+}
+
+section {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    border: 0.15vw solid var(--primary-100);
+    border-radius: 2.5vw 2.5vw 0.5vw 0.5vw;
+    padding: 0vw 0vw;
+    background-color: var(--bg-200);
+}
+
+#contPresent {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: auto;
+    padding: 1vw 0vw 2vw;
+    gap: 1vw;
+    grid-area: cabeza;
+}
+
+.conth2 {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    background-color: var(--primary-100);
+    border: 0.2vw solid var(--primary-100);
+    border-radius: 2vw 2vw 0.5vw 0.5vw;
+}
+
+#textPrsnt {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+}
+
+#textPrsnt img {
+    width: 7.5vw;
+    height: 7.5vw;
+}
+
+#imgPrsnt img {
+    width: 100%;
+    height: 32.5vw;
+}
+
+#contCredit {
+    grid-area: creditos;
+}
+
+#contBienve{
+    grid-area: bienvenida;
+    display: flex;
+    flex-direction: column;
+}
+
+#bienvInf {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5vw 2vw;
+}
+
+#imgBienv {
+    width: 30%;
+}
+
+#imgBienv img {
+    width: 100%;
+    height: 15vw;
+}
+
+#textBienv {
+    width: 67.5%;
+}
+
+#textBienv p {
+    text-align: justify;
+}
+
+#contSecNav {
+    grid-area: secciones;
+} 
+
+#imgCarrsl, #textSec {
+    padding: 0vw 2vw;
+}
+
+#imgCarrsl {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    box-sizing: border-box;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 1.75vw;
+    padding-bottom: 1vw;
+}
+
+#imgCarrsl img {
+    width: 21%;
+    height: 10vw;
+}
+
+#textSec {
+    box-sizing: border-box;
+    width: 100%;
+    text-align: justify;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25vw;
+    padding-bottom: 1.5vw;
+}
+
+#textSec ul, #notifInf ul {
+    padding: 0vw 0vw 0vw 1.8vw;
+}
+
+#textSec ul li::marker, #notifInf ul li::marker {
+  color: var(--primary-100);
+}
+
+#linksSsect {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+}
+
+#linksSsect a {
+    box-sizing: border-box;
+    display: block;
+    width: 20%;
+    padding: 0.5vw 0vw;
+    background-color: var(--primary-100);
+    text-decoration: none;
+    border: var(--primary-100 ) solid 0.15vw;
+    border-radius: 0.5vw;
+    color: var(--text-100);
+    width: 20%;
+    text-align: center;
+    font-size: 1.3vw;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#linksSsect a:hover {
+    background-color: transparent;
+    color: var(--primary-100);
+    border-color: var(--primary-100);
+}
+
+#contBusq {
+    grid-area: busqueda;
+}
+
+#busqInf {
+    box-sizing: border-box;
+    padding: 1.5vw 2vw;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vw;
+}
+
+#busqInf p {
+    text-align: justify;
+}
+
+#contNotif {
+    grid-area: notificaciones;
+    display: flex;
+    flex-direction: column;
+}
+
+#notifInf {
+    flex-grow: 1;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: justify;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25vw;
+    padding: 1.5vw 2vw;
+}
+
+#contCredit {
+    grid-area: creditos;
+}
+
+#contCredit p {
+    text-align: justify;
+}
+
+#creditInf {
+    box-sizing: border-box;
+    padding: 1.5vw 2vw;
+}
+
+@media screen and (max-width: 768px) {
+    main {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, auto);
+    grid-template-areas: 
+        "cabeza"
+        "bienvenida"
+        "secciones"
+        "busqueda"
+        "notificaciones"
+        "creditos";
+    gap: 6vw;
+    padding: 0vw 5vw 3vw;
+    }
+
+    section {
+        border: 0.25vw solid var(--primary-100);
+        border-radius: 2.5vw 2.5vw 2vw 2vw;
+    }
+
+    .conth2 {
+        padding: 1.2vw 0vw;
+    }
+
+    #contPresent {
+        padding: 5vw 0vw 0vw;
+        gap: 3vw;
+    }
+
+    #textPrsnt img{
+        width: 15vw;
+        height: 15vw;
+    }
+
+    #imgPrsnt img {
+        width: 100%;
+        height: 45vw;
+    }
+
+    #contBienve, #contSecNav, #contBusq, #contNotif, #contCredit {
+        padding: 0vw 0vw;
+    }
+
+    #bienvInf{
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5vw;
+        padding: 5vw 7.5vw 5vw;
+    }
+
+    #imgBienv {
+        width: 64.5%;
+    }
+
+    #imgBienv img {
+        width: 100%;
+        height: 45vw;
+    }
+
+    #textBienv {
+        width: 100%;
+    }
+
+    #contSecNav {
+        display: flex;
+        flex-direction: column;
+        gap: 3.5vw;
+    }
+
+    #imgCarrsl, #textSec, #busqInf, #notifInf, #creditInf {
+        display: flex;
+        padding-left:  7.5vw;
+        padding-right:  7.5vw;
+        flex-wrap: wrap;
+        gap: 2.5vw;
+    }
+
+    #imgCarrsl img {
+        width: 45%;
+        height: 30vw;
+    }
+
+    #textSec ul, #notifInf ul {
+        padding: 0vw 0vw 0vw 4vw;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5vw;
+    }
+
+    #linksSsect {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5vw;
+        padding-top: 2vw;
+        padding-bottom: 3.5vw;
+    }
+
+    #linksSsect a {
+        width: 80%;
+        font-size: 4.2vw;
+        padding: 2vw 0vw;
+        border-radius: 2vw;
+    }
+
+    #busqInf, #notifInf, #creditInf {
+        padding-top: 3.5vw;
+        padding-bottom: 3.5vw;
+    }
+}
